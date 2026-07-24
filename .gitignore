@@ -1,0 +1,23 @@
+# --- Node / Electron ---
+node_modules/
+dist/
+out/
+build/
+release/
+*.exe
+*.asar
+npm-debug.log*
+yarn-error.log*
+
+# (package-lock.json is kept on purpose for reproducible installs)
+
+# --- IDE / tooling ---
+.claude/
+.idea/
+.vscode/
+
+# --- OS junk ---
+desktop.ini
+Thumbs.db
+.DS_Store
+*.log

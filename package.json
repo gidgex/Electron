@@ -1,0 +1,91 @@
+{
+  "name": "wproc",
+  "version": "2.0.0",
+  "description": "Quantum Word Processor - A futuristic document editor",
+  "main": "electron-dist/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron:compile": "npx tsc -p tsconfig.electron.json",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && npx tsc -p tsconfig.electron.json && electron electron-dist/main.js --dev\"",
+    "electron:build": "vite build && npx tsc -p tsconfig.electron.json && electron-builder",
+    "preview": "vite preview"
+  },
+  "keywords": ["word-processor", "electron", "document-editor"],
+  "author": "WProc",
+  "license": "MIT",
+  "dependencies": {
+    "@tiptap/extension-character-count": "^3.21.0",
+    "@tiptap/extension-code-block-lowlight": "^3.21.0",
+    "@tiptap/extension-color": "^3.21.0",
+    "@tiptap/extension-font-family": "^3.21.0",
+    "@tiptap/extension-highlight": "^3.21.0",
+    "@tiptap/extension-image": "^3.21.0",
+    "@tiptap/extension-link": "^3.21.0",
+    "@tiptap/extension-placeholder": "^3.21.0",
+    "@tiptap/extension-subscript": "^3.21.0",
+    "@tiptap/extension-superscript": "^3.21.0",
+    "@tiptap/extension-table": "^3.21.0",
+    "@tiptap/extension-table-cell": "^3.21.0",
+    "@tiptap/extension-table-header": "^3.21.0",
+    "@tiptap/extension-table-row": "^3.21.0",
+    "@tiptap/extension-task-item": "^3.21.0",
+    "@tiptap/extension-task-list": "^3.21.0",
+    "@tiptap/extension-text-align": "^3.21.0",
+    "@tiptap/extension-text-style": "^3.21.0",
+    "@tiptap/extension-underline": "^3.21.0",
+    "@tiptap/react": "^3.21.0",
+    "@tiptap/starter-kit": "^3.21.0",
+    "docx": "^9.6.1",
+    "docx-preview": "^0.3.7",
+    "file-saver": "^2.0.5",
+    "html-to-pdfmake": "^2.5.33",
+    "jszip": "^3.10.1",
+    "lowlight": "^3.3.0",
+    "lucide-react": "^1.7.0",
+    "mammoth": "^1.12.0",
+    "pdfmake": "^0.3.7",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.7",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.wproc.quantum",
+    "productName": "WProc",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-dist/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

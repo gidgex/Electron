@@ -1,0 +1,22 @@
+appId: com.wproc.quantum
+productName: WProc
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron-dist/**/*
+  - assets/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  icon: assets/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
